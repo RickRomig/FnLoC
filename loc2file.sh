@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#####################################################################
+###############################################################################
 # Script Name  : loc2file.sh
 # Description  : Wrapper for fnloco/lloc. LOC data to stdout as it
 #              : redirects it to a file.
@@ -8,23 +8,22 @@
 # Author       : Copyright (C) 2019, Richard B. Romig
 # Email        : rick.romig@gmail.com | rick.romig@mymetronet.com
 # Created      : 29 Jan 2019
-# Updated      : 07 Aug 2026
+# Updated      : 27 Aug 2026
 # Version      : 3.4.26219
 # Comments     : Processes one C/C++ source file and matching header.
 # TODO (rick)  : Process multiple source & header files in a project.
 # License      : GNU General Public License, version 2.0
 # License URL  : https://github.com/RickRomig/scripts/blob/main/LICENSE
-#####################################################################
-# This program is free software; you can redistribute it and/or modify
-# it under the terms of the GNU General Public License as published by
-# the Free Software Foundation; either version 2 of the License, or
-# (at your option) any later version.
+###############################################################################
+# This program is free software; you can redistribute it and/or modify it under
+# the terms of the GNU General Public License as published by the Free Software
+# Foundation; either version 2 of the License, or (at your option) any later
+# version.
 #
-# This program is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU General Public License for more details.
-#####################################################################
+# This program is distributed in the hope that it will be useful, but WITHOUT
+# ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+# FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+###############################################################################
 
 readonly E_FILENOTFOUND=3
 readonly E_MISSING_ARG=6
@@ -33,8 +32,8 @@ readonly E_INVALID_ARG=7
 help() {
   local -r script="$1"
   local -r version="$2"
-  local -i errcode="${3:-1}"
-  local -r updated="07 Aug 2026"
+  local -ri errcode="${3:-1}"
+  local -r updated="27 Aug 2026"
   printf "%s %s, updated %s\n" "$script" "$version" "$updated"
   printf "Usage: %s sourcefile\n" "$script"
   printf "Acceptable file extensions are: .c .cpp .cc .h .hh\n"
@@ -93,7 +92,7 @@ begin_process() {
 
 main() {
   local -r script="${0##*/}"
-  local -r version="3.4.26219"
+  local -r version="3.5.26239"
   local -r cSource="$1"
   if [[ $# -eq 0 ]]; then
     printf "\e[91mError:\e[0m No argument provided.\n" >&2
