@@ -15,10 +15,8 @@
  * code written in old style style may not be correct as they may not conform
  * to ANSI/ISO coding standards.
  *
- * In data structure declarations such as arrays or enumerated types in which
- * the data elements are delimited by commas, the elements inside the braces
- * are not counted if they are not on the same line as a brace. The first and
- * last lines (the lines with the braces) of the declaration are counted.
+ * An enumeration or an array with a brace-enclosed initializer following
+ * an equals sign counts as one logical line, regardless of its layout.
  *
  * if, else, for, while, do constructs without braces and only one statement
  *  ending with ';' following will be counted as one line of code.
@@ -69,6 +67,7 @@ int main(int argc, char *argv[])
         FILE *fp;
         char buffer[BUF_LEN];
         STATETYPE state = NewLine;
+        LISTSTATE list = {0};
         int loc = 0;
         int i;
 
@@ -97,6 +96,7 @@ int main(int argc, char *argv[])
         {
                 if( fgets(buffer, BUF_LEN, fp) )
                 {
+                        mask_lists(buffer, &list);
                         for( i = 0; i < strlen(buffer); i++ )
                         {
                                 switch(state)
@@ -151,6 +151,10 @@ int main(int argc, char *argv[])
                                 state = NewLine;
                 } /* end if(fgets) */
         } /* end while loop */
+
+        /* The last declaration may end without a newline. */
+        if ( state == PosEOL || state == InlineComment )
+                loc++;
 
         printLoc(argv[1], loc);
         fclose(fp);

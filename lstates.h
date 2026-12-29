@@ -37,6 +37,18 @@ typedef enum { NewLine, NewLineNC, PosComment, CppComment,
                LineOfCode, OpenBracket, CloseBracket1,
                CloseBracket2, PosEOL, InlineComment } STATETYPE;
 
+/* State carried across lines of an enum or initializer list. */
+typedef struct {
+	int depth;
+	int in_enum;
+	int after_equal;
+	STATETYPE comment;
+	int quote;
+	int escaped;
+} LISTSTATE;
+
+void mask_lists(char line[], LISTSTATE *list);
+
 /* functions to determine line states */
 STATETYPE next_new_line(char ch);
 STATETYPE next_pos_comment(char ch);
