@@ -38,6 +38,75 @@
 #include "lstates.h"
 
 /*
+ * Leave the declaration and its terminating semicolon for the line counter.
+ * Hide the braces and contents of enum and initializer lists so that neither
+ * they nor their layout can end a statement or start a function.
+ */
+void mask_lists(char line[], LISTSTATE *list)
+{
+	char *p;
+
+	for (p = line; *p; p++)
+	{
+		int inside = list->depth;
+		unsigned char ch = *p;
+		STATETYPE comment = list->comment;
+
+		list->comment = NewLine;
+		if ( comment == CppComment )
+			list->comment = next_cpp_comment(ch);
+		else if ( comment == Comment )
+			list->comment = next_comment(ch);
+		else if ( comment == PosEndComment )
+			list->comment = next_pos_end_comment(ch);
+		else if ( comment == PosComment && (ch == '*' || ch == '/') )
+			list->comment = next_pos_comment(ch);
+		else if ( list->quote )
+		{
+			if ( list->escaped )
+				list->escaped = 0;
+			else if ( ch == '\\' )
+				list->escaped = 1;
+			else if ( ch == list->quote || ch == '\n' )
+				list->quote = 0;
+		}
+		else if ( ch == '/' )
+			list->comment = PosComment;
+		else if ( ch == '"' || ch == '\'' )
+		{
+			list->quote = ch;
+			list->after_equal = 0;
+		}
+		else if ( inside )
+		{
+			if ( ch == '{' )
+				list->depth++;
+			else if ( ch == '}' )
+				list->depth--;
+		}
+		else if ( !isspace(ch) )
+		{
+			if ( ch == '{' && (list->after_equal || list->in_enum) )
+				list->depth = 1;
+
+			if ( ch == 'e' && !strncmp(p, "enum", 4) &&
+			     (p == line || (!isalnum((unsigned char)p[-1]) && p[-1] != '_')) &&
+			     !isalnum((unsigned char)p[4]) && p[4] != '_' )
+				list->in_enum = 1;
+			else if ( strchr("(){};=", ch) )
+				list->in_enum = 0;
+			list->after_equal = (ch == '=');
+		}
+
+		/* Keep one token before the semicolon, even after a leading comment. */
+		if ( inside && !list->depth )
+			*p = '0';
+		else if ( list->depth && ch != '\n' )
+			*p = ' ';
+	}
+}
+
+/*
  * FUNCTION
  *	STATETYPE next_new_line(char ch)
  * DESCRIPTION

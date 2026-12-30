@@ -137,20 +137,15 @@ struct {
 
    * The GNU C coding standard suggests placing the opening brackets are at the beginning of a line. However, FnLoC will incorrectly identify a structure written in this style as a function.
 
-   * In data structure declarations such as arrays or enumerated types in which the data elements are delimited by commas, the elements inside the braces are not counted if they are not on the same line as a brace.
+   * Each enum definition counts as one logical line of code. The same applies to arrays initialized with `= { ... }`, even when the values span several lines.
 
 ```c
 int days[12] = { 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
-/* counted as a single line of code. */
 
-int days[12] = { 31, 28, 31, 30, 31, 30,
-    31, 31, 30, 31, 30, 31 };
-/* counted as two lines of code */
-
-int days[12] = {
-    31, 28, 31, 30, 31, 30,
-    31, 31, 30, 31, 30, 31 };
-/* also counted as two lines of code (the first and last lines) */
+int leap_year[12] = {
+    31, 29, 31, 30, 31, 30,
+    31, 31, 30, 31, 30, 31
+};
 ```
 
 3. Conditional statements, for loops and while loops without braces and only one statement following are counted as one line of code.
